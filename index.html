@@ -5,11 +5,89 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>White Circle on Black</title>
     <link rel="icon" href="data:," />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
-    <div class="circle" role="img" aria-label="White circle"></div>
+    <main class="page">
+      <div class="circle" role="img" aria-label="Life progress ring">
+        <svg class="ring" viewBox="0 0 120 120" aria-hidden="true">
+          <defs>
+            <linearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#7dd3fc" />
+              <stop offset="100%" stop-color="#a78bfa" />
+            </linearGradient>
+          </defs>
+          <circle id="progressTrack" cx="60" cy="60" r="54" />
+          <circle id="progressBar" cx="60" cy="60" r="54" />
+        </svg>
+        <div class="value" id="lifeValue">--%</div>
+        <!-- Celebration Banner inside circle for centered overlay -->
+        <div id="ggBanner" class="gg-banner" hidden>GG!<br><span class="gg-sub">💀 You're dead!</span></div>
+      </div>
+
+      <form class="controls" id="controls" autocomplete="off">
+        <div class="field">
+          <label for="countryTrigger">Country</label>
+          <button type="button" id="countryTrigger" class="country-trigger" aria-haspopup="dialog" aria-expanded="false">
+            <span class="flag" aria-hidden="true">🌍</span>
+            <span class="country-label">Select country</span>
+          </button>
+          <input type="hidden" id="country" name="country" />
+        </div>
+
+        <div class="field">
+          <label for="ageYears">Current Age (years)</label>
+          <input id="ageYears" name="ageYears" type="number" inputmode="numeric" min="0" max="120" step="1" placeholder="e.g., 37" />
+        </div>
+
+        <div class="field">
+          <label for="heightCm">Height (cm)</label>
+          <input id="heightCm" name="heightCm" type="number" inputmode="decimal" min="80" max="250" step="1" placeholder="e.g., 175" />
+        </div>
+
+        <div class="field">
+          <label for="weightKg">Weight (kg)</label>
+          <input id="weightKg" name="weightKg" type="number" inputmode="decimal" min="20" max="300" step="0.1" placeholder="e.g., 70" />
+        </div>
+
+        <div class="field">
+          <label for="smoking">Currently smoke?</label>
+          <select id="smoking" name="smoking">
+            <option value="no" selected>No</option>
+            <option value="yes">Yes</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="alcohol">Alcohol (standard drinks per week)</label>
+          <input id="alcohol" name="alcohol" type="number" inputmode="numeric" min="0" max="100" step="1" placeholder="e.g., 5" />
+        </div>
+      </form>
+
+      <p class="note">
+        Sources: World Bank (life expectancy at birth, latest year). Lifestyle adjustments approximate years-of-life differences
+        from large population studies: smoking (e.g., Jha et al., NEJM 2013), alcohol (e.g., Wood et al., Lancet 2018),
+        and BMI categories (e.g., Prospective Studies Collaboration, Lancet 2009). This is educational, not medical advice.
+      </p>
+    </main>
+    <!-- Country Picker Modal -->
+    <div class="modal-overlay" id="countryModal" hidden>
+      <div class="modal" role="dialog" aria-modal="true" aria-labelledby="countryModalTitle">
+        <div class="modal-header">
+          <h2 id="countryModalTitle">Choose Country</h2>
+          <button class="modal-close" id="countryClose" aria-label="Close">✕</button>
+        </div>
+        <div class="modal-body">
+          <input type="search" id="countrySearch" class="modal-search" placeholder="Search countries" autocomplete="off" />
+          <div class="country-list" id="countryList" role="listbox" aria-label="Countries"></div>
+        </div>
+      </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.2/dist/confetti.browser.min.js" defer></script>
+    <script src="script.js" defer></script>
   </body>
   
 </html>
-
